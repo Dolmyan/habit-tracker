@@ -1,0 +1,114 @@
+// Единая система переменных: цвета, тени, радиусы, отступы, типографика
+:root {
+  // Цвета
+  --primary-color: #10b981;
+  --primary-dark: #059669;
+  --primary-soft: #d1fae5;
+  --secondary-color: #1a202c;
+  --accent-color: #f59e0b;
+  --danger-color: #ef4444;
+  --danger-soft: #fee2e2;
+  --background-color: #f4f7f5;
+  --surface-color: #ffffff;
+  --border-color: #e2e8f0;
+  --text-color: #4a5568;
+  --heading-color: #1a202c;
+  --muted-color: #718096;
+
+  // Тени
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 14px 34px rgba(16, 24, 40, 0.14);
+
+  // Радиусы
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  // Отступы
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  // Типографика
+  --font-body: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Unbounded', 'Roboto', sans-serif;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.6rem;
+  --fs-2xl: 2.2rem;
+  --fs-3xl: 3rem;
+  --lh-tight: 1.2;
+  --lh-normal: 1.55;
+
+  // Анимации
+  --transition-fast: 0.2s ease;
+  --transition: 0.3s ease;
+
+  --container-width: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--text-color);
+  background: var(--background-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: var(--lh-tight);
+  color: var(--heading-color);
+  margin: 0;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(16, 185, 129, 0.45);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Окно подтверждения SweetAlert2 в стиле приложения
+.swal2-popup {
+  font-family: var(--font-body) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.swal2-title {
+  font-family: var(--font-heading) !important;
+  font-size: var(--fs-lg) !important;
+}

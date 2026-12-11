@@ -1,0 +1,177 @@
+.habitContainer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+}
+
+.habitCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  text-align: left;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition), border-color var(--transition);
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-soft);
+  }
+}
+
+.done {
+  background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 60%);
+  border-color: #a7f3d0;
+}
+
+.editing {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), var(--shadow-md);
+}
+
+.nameRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 2.6rem;
+}
+
+.habitName {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--heading-color);
+  line-height: var(--lh-tight);
+  word-break: break-word;
+  cursor: text;
+  user-select: none;
+}
+
+.pencil {
+  flex-shrink: 0;
+  display: inline-flex;
+  padding: 0.35rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-color);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+}
+
+.editContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.editInput {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--heading-color);
+  background: #f0fdf8;
+
+  &:focus {
+    outline: none;
+    background: #fff;
+  }
+}
+
+.editActions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.progressRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.habitProgress {
+  font-size: var(--fs-sm);
+  color: var(--muted-color);
+}
+
+.done .habitProgress {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.percent {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  color: var(--heading-color);
+}
+
+.progressTrack {
+  height: 10px;
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, var(--primary-dark));
+  border-radius: inherit;
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.habitButton {
+  flex: 1;
+}
+
+.deleteButton {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .habitContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .habitContainer {
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 600px) {
+  .habitContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .habitCard {
+    padding: var(--space-md);
+  }
+
+  .habitName {
+    font-size: var(--fs-md);
+  }
+}
