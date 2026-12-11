@@ -2,6 +2,18 @@
 
 Веб-приложение для отслеживания привычек на React и TypeScript. Привычки хранятся на локальном REST-сервере (json-server), поэтому не пропадают после перезагрузки страницы.
 
+## 📸 Скриншоты
+
+| Главная | Привычки |
+| --- | --- |
+| ![Главная](docs/screenshots/home.png) | ![Привычки](docs/screenshots/habits.png) |
+
+![Статистика](docs/screenshots/stats.png)
+
+| Привычки на телефоне | Статистика на телефоне |
+| --- | --- |
+| <img src="docs/screenshots/habits-mobile.png" width="260" alt="Привычки на телефоне"> | <img src="docs/screenshots/stats-mobile.png" width="260" alt="Статистика на телефоне"> |
+
 ## 🛠 Технологии
 
 - **Frontend:** React 18, TypeScript, React Router 6
