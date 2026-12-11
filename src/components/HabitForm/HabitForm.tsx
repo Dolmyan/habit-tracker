@@ -30,7 +30,7 @@ const HabitForm: React.FC<HabitFormProps> = ({ onAdd }) => {
     <form className={styles.form} onSubmit={handleSubmit}>
       <input
         type="text"
-        placeholder="Новая привычка, например «Гулять 30 минут»"
+        placeholder="Новая привычка: гулять 30 минут"
         value={value}
         maxLength={MAX_LENGTH}
         onChange={(e) => setValue(e.target.value)}

@@ -7,6 +7,7 @@ import Header from '../../components/Header/Header';
 import HabitButton from '../../components/HabitButton/HabitButton';
 import { Habit } from '../../services/api';
 import { calculateAllStats, Stats } from '../../utils/statsCalculations';
+import { plural } from '../../utils/plural';
 
 interface StatsPageProps {
   habits: Habit[];
@@ -130,7 +131,10 @@ const StatsPage: React.FC<StatsPageProps> = ({ habits, loading = false, error = 
               <div className={styles.statIcon}>✨</div>
               <h3>Выполнено сегодня</h3>
               <div className={styles.bigNumber}>{stats.completedToday}</div>
-              <p>из {stats.totalHabits} привычек</p>
+              <p>
+                из {stats.totalHabits}{' '}
+                {stats.totalHabits % 10 === 1 && stats.totalHabits % 100 !== 11 ? 'привычки' : 'привычек'}
+              </p>
             </motion.div>
 
             <motion.div
@@ -158,7 +162,7 @@ const StatsPage: React.FC<StatsPageProps> = ({ habits, loading = false, error = 
               <div className={styles.statIcon}>⚡</div>
               <h3>Серия успехов</h3>
               <div className={styles.bigNumber}>{stats.streak}</div>
-              <p>дней продуктивности</p>
+              <p>{plural(stats.streak, ['день', 'дня', 'дней'])} продуктивности</p>
             </motion.div>
           </motion.div>
 

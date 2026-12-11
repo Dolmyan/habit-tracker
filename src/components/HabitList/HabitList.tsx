@@ -134,7 +134,7 @@ const HabitList: React.FC<HabitListProps> = ({ habits, onMark, onDelete, onEdit 
 
               <div className={styles.progressRow}>
                 <span className={styles.habitProgress}>
-                  {isDone ? 'Выполнено!' : `Прогресс: ${habit.progress}%`}
+                  {isDone ? 'Выполнено!' : 'Прогресс'}
                 </span>
                 <span className={styles.percent}>{habit.progress}%</span>
               </div>
