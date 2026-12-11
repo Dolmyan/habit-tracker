@@ -14,7 +14,8 @@ const StatsPageWithData: React.FC = () => {
 const App: React.FC = () => {
   return (
     <HabitsProvider>
-      <BrowserRouter>
+      {/* basename нужен, когда сайт открыт из подпапки (например dolmyan.ru/habit-tracker/) */}
+      <BrowserRouter basename={process.env.PUBLIC_URL || '/'}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/habits" element={<HabitsPage />} />

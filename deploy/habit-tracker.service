@@ -1,0 +1,15 @@
+[Unit]
+Description=Habit Tracker API (json-server) для dolmyan.ru/habit-tracker
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/habit-tracker
+ExecStart=/usr/bin/node /opt/habit-tracker/node_modules/json-server/lib/cli/bin.js /var/lib/habit-tracker/db.json --host 127.0.0.1 --port 8794
+Restart=always
+RestartSec=3
+MemoryMax=128M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

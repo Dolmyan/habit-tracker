@@ -16,7 +16,7 @@ const HomePage: React.FC = () => {
     <div className={styles.homePage}>
       <div className={styles.hero}>
         <motion.img
-          src="/images/logo.png"
+          src={`${process.env.PUBLIC_URL}/images/logo.png`}
           alt="Логотип Habit Tracker"
           className={styles.logo}
           initial={{ scale: 0, rotate: -90 }}

@@ -18,7 +18,7 @@ const Header: React.FC = () => {
       transition={{ duration: 0.4 }}
     >
       <NavLink to="/" className={styles.brand}>
-        <img src="/images/logo.png" alt="" className={styles.logo} />
+        <img src={`${process.env.PUBLIC_URL}/images/logo.png`} alt="" className={styles.logo} />
         <motion.span
           className={styles.brandName}
           initial={{ scale: 0.5 }}

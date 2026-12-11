@@ -2,6 +2,10 @@
 
 Веб-приложение для отслеживания привычек на React и TypeScript. Привычки хранятся на локальном REST-сервере (json-server), поэтому не пропадают после перезагрузки страницы.
 
+## 🌐 Онлайн-версия
+
+**https://dolmyan.ru/habit-tracker/** (вход без пароля)
+
 ## 📸 Скриншоты
 
 | Главная | Привычки |
@@ -47,6 +51,13 @@ npm start
 ```
 
 Вернуть стартовый набор привычек: `npm run reset-db` (при выключенном сервере).
+
+## ☁️ Как устроена онлайн-версия
+
+- `npm run build:online` собирает сайт под адрес `/habit-tracker/`, запросы идут на `/habit-tracker/api`
+- `npm run deploy` собирает и копирует статику на сервер в `/var/www/habit-tracker`
+- json-server работает на сервере службой systemd ([deploy/habit-tracker.service](deploy/habit-tracker.service)), данные в `/var/lib/habit-tracker/db.json`
+- nginx отдаёт сайт и проксирует API ([deploy/nginx-habit-tracker.conf](deploy/nginx-habit-tracker.conf))
 
 ## 🔌 API
 
